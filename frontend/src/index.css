@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navi-50 text-navi-800;
+    background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 50%, #f8fafc 100%);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-glass-100 backdrop-blur-xl border border-glass-border;
+  }
+  
+  .glass-strong {
+    @apply bg-glass-200 backdrop-blur-2xl border border-white/60;
+  }
+  
+  .glass-hover {
+    @apply hover:bg-glass-200 transition-all duration-300;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-navi-300 rounded-full;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-navi-400;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+  
+  .metallic-text {
+    background: linear-gradient(
+      135deg,
+      #c0c0c0 0%,
+      #e8e8e8 20%,
+      #a0a0a0 40%,
+      #d0d0d0 60%,
+      #909090 80%,
+      #c0c0c0 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+  
+  .metallic-text-animated {
+    background: linear-gradient(
+      90deg,
+      #c0c0c0 0%,
+      #e8e8e8 20%,
+      #a0a0a0 40%,
+      #d0d0d0 60%,
+      #909090 80%,
+      #c0c0c0 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: metallic-shine 4s linear infinite;
+  }
+}
+
+@keyframes metallic-shine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
